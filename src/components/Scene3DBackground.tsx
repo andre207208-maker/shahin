@@ -135,6 +135,10 @@ export default function Scene3DBackground({
         : Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1.5 : 2)
     );
     renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.domElement.style.position = 'fixed';
+    renderer.domElement.style.inset = '0';
+    renderer.domElement.style.zIndex = '0';
+    renderer.domElement.style.pointerEvents = 'none';
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
@@ -368,7 +372,7 @@ export default function Scene3DBackground({
       rayPlanes.push({ mesh: rayMesh, baseOpacity: cfg.opacity, phase: i * 2.1 });
     }
 
-    // Pointer & gyroscope parallax targets
+    // Pointer parallax targets (background only)
     const targetInput = { x: 0, y: 0 };
     const smoothInput = { x: 0, y: 0 };
 
@@ -388,19 +392,8 @@ export default function Scene3DBackground({
       targetInput.y = THREE.MathUtils.clamp(ny, -1, 1);
     };
 
-    const handleDeviceOrientation = (e: DeviceOrientationEvent) => {
-      if (e.gamma === null || e.beta === null) return;
-      const gx = THREE.MathUtils.clamp(e.gamma / 30, -1, 1);
-      const gy = THREE.MathUtils.clamp((e.beta - 45) / 30, -1, 1);
-      targetInput.x = gx;
-      targetInput.y = -gy;
-    };
-
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     window.addEventListener('touchmove', handleTouchMove, { passive: true });
-    window.addEventListener('deviceorientation', handleDeviceOrientation, {
-      passive: true,
-    });
 
     const handleResize = () => {
       const w = window.innerWidth;
@@ -591,7 +584,6 @@ export default function Scene3DBackground({
 
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('touchmove', handleTouchMove);
-      window.removeEventListener('deviceorientation', handleDeviceOrientation);
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       renderer.domElement.removeEventListener(

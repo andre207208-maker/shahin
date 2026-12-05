@@ -19,6 +19,9 @@ export const PROFILE_DATA = {
   username: '@shahin_alam_2528',
   introduction: 'Welcome to my digital world.',
   avatarUrl: '/assets/aistudio/IMG_20250911_000339_da2c0ed3.jpg',
+  websiteUrl: 'https://shahin026.netlify.app/',
+  shareTitle: 'Shahin Alam - Personal Profile',
+  shareText: 'Check out my personal profile and social media links!',
 } as const;
 
 export const SOCIAL_LINKS: SocialLinkItem[] = [

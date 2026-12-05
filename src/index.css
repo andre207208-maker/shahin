@@ -71,23 +71,13 @@
   height: clamp(5.5rem, 4.75rem + 3.2vw, 9.75rem);
 }
 
-/* 3D Perspective Stage & Glass Material (no backdrop-filter over WebGL to keep 60fps everywhere) */
-.scene-perspective-stage {
-  perspective: 1350px;
-  -webkit-perspective: 1350px;
-}
-
-.card-3d-preserve {
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-}
-
-.luxury-3d-glass-card {
+/* Static Luxury Card & Stationary Metallic Glass Buttons */
+.luxury-static-glass-card {
   background: linear-gradient(
     145deg,
-    rgba(20, 20, 27, 0.86) 0%,
-    rgba(10, 10, 14, 0.82) 52%,
-    rgba(17, 16, 22, 0.88) 100%
+    rgba(20, 20, 27, 0.88) 0%,
+    rgba(10, 10, 14, 0.84) 52%,
+    rgba(17, 16, 22, 0.90) 100%
   );
   box-shadow:
     0 32px 90px -20px rgba(0, 0, 0, 0.95),
@@ -99,12 +89,12 @@
 .luxury-3d-slab {
   background: linear-gradient(
     165deg,
-    rgba(30, 30, 39, 0.82) 0%,
-    rgba(16, 16, 22, 0.88) 100%
+    rgba(30, 30, 39, 0.84) 0%,
+    rgba(16, 16, 22, 0.90) 100%
   );
   box-shadow:
-    0 5px 0 rgba(4, 4, 7, 0.92),
-    0 12px 26px -10px rgba(0, 0, 0, 0.85),
+    0 4px 0 rgba(4, 4, 7, 0.92),
+    0 12px 24px -10px rgba(0, 0, 0, 0.85),
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     inset 0 -1px 0 rgba(0, 0, 0, 0.55);
 }
@@ -112,21 +102,14 @@
 .luxury-3d-slab:hover {
   background: linear-gradient(
     165deg,
-    rgba(38, 36, 46, 0.9) 0%,
-    rgba(20, 19, 25, 0.92) 100%
+    rgba(40, 38, 48, 0.92) 0%,
+    rgba(21, 20, 27, 0.94) 100%
   );
   box-shadow:
-    0 7px 0 rgba(4, 4, 7, 0.95),
-    0 18px 34px -10px rgba(212, 175, 55, 0.26),
-    inset 0 1px 0 rgba(246, 226, 156, 0.34),
+    0 4px 0 rgba(4, 4, 7, 0.95),
+    0 14px 30px -8px rgba(212, 175, 55, 0.28),
+    inset 0 1px 0 rgba(246, 226, 156, 0.36),
     inset 0 -1px 0 rgba(0, 0, 0, 0.55);
-}
-
-.luxury-3d-slab:active {
-  box-shadow:
-    0 2px 0 rgba(4, 4, 7, 0.95),
-    0 6px 14px -6px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 rgba(246, 226, 156, 0.22);
 }
 
 .luxury-3d-whatsapp {
@@ -137,7 +120,7 @@
     rgba(11, 22, 18, 0.96) 100%
   );
   box-shadow:
-    0 5px 0 rgba(3, 14, 10, 0.96),
+    0 4px 0 rgba(3, 14, 10, 0.96),
     0 14px 32px -10px rgba(16, 185, 129, 0.34),
     inset 0 1px 0 rgba(110, 231, 183, 0.32),
     inset 0 -1px 0 rgba(0, 0, 0, 0.65);
@@ -146,22 +129,15 @@
 .luxury-3d-whatsapp:hover {
   background: linear-gradient(
     155deg,
-    rgba(11, 56, 39, 0.95) 0%,
-    rgba(9, 36, 26, 0.96) 55%,
-    rgba(13, 27, 22, 0.98) 100%
+    rgba(12, 58, 41, 0.96) 0%,
+    rgba(9, 38, 27, 0.96) 55%,
+    rgba(13, 28, 22, 0.98) 100%
   );
   box-shadow:
-    0 7px 0 rgba(3, 14, 10, 0.98),
-    0 20px 38px -8px rgba(16, 185, 129, 0.48),
+    0 4px 0 rgba(3, 14, 10, 0.98),
+    0 16px 36px -8px rgba(16, 185, 129, 0.48),
     inset 0 1px 0 rgba(167, 243, 208, 0.48),
     inset 0 -1px 0 rgba(0, 0, 0, 0.65);
-}
-
-.luxury-3d-whatsapp:active {
-  box-shadow:
-    0 2px 0 rgba(3, 14, 10, 0.98),
-    0 8px 16px -6px rgba(16, 185, 129, 0.32),
-    inset 0 1px 0 rgba(167, 243, 208, 0.3);
 }
 
 .page-safe-shell {
@@ -272,25 +248,7 @@
   }
 }
 
-/* Smooth GPU-composited animations */
-@keyframes float-levitate {
-  0%, 100% {
-    transform: translate3d(0, 0px, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
-@keyframes orbit-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
+/* Background fallback animations ONLY (profile card has zero movement) */
 @keyframes aura-float-slow {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -313,27 +271,6 @@
   }
 }
 
-@keyframes ring-breathe {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.65;
-  }
-  50% {
-    transform: scale(1.04);
-    opacity: 0.95;
-  }
-}
-
-.animate-float-levitate {
-  animation: float-levitate 6.5s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-orbit-spin {
-  animation: orbit-spin 18s linear infinite;
-  will-change: transform;
-}
-
 .animate-aura-slow {
   animation: aura-float-slow 14s ease-in-out infinite;
   will-change: transform, opacity;
@@ -344,21 +281,13 @@
   will-change: transform, opacity;
 }
 
-.animate-ring-breathe {
-  animation: ring-breathe 5s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .animate-float-levitate,
-  .animate-orbit-spin,
   .animate-aura-slow,
-  .animate-aura-reverse,
-  .animate-ring-breathe {
+  .animate-aura-reverse {
     animation: none !important;
   }
 }
