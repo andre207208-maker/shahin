@@ -1,0 +1,6 @@
+{
+  "name": "Shahin Alam — Personal Links",
+  "description": "Personal digital identity card and official social links for Shahin Alam (@shahin_alam_2528).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
